@@ -1,0 +1,101 @@
+<%- include('partials/header.ejs') %>
+
+<main class="page-wrapper">
+  <div class="container">
+    <div class="card main-card mt-5">
+      <div class="card-title card-header-custom d-flex justify-content-between align-items-center">
+        <span>📇 All Contacts</span>
+        <a href="/add-contact" class="btn btn-success">
+          ➕ Add New Contact
+        </a>
+      </div>
+
+      <div class="card-body p-4">
+
+        <div class="table-responsive">
+          <table class="table align-middle table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% let no = counter %>
+              <% contacts.forEach(contact => { %>
+                <tr>
+                  <td class="fw-bold"><%= no++ %></td>
+
+                  <td>
+                    <div class="fw-semibold">
+                      <%= contact.first_name %> <%= contact.last_name %>
+                    </div>
+                  </td>
+
+                  <td><%= contact.email %></td>
+                  <td><%= contact.phone %></td>
+
+                  <td style="max-width:180px">
+                    <small class="text-muted"><%= contact.address %></small>
+                  </td>
+
+                  <td class="text-center">
+
+                    <a href="/show-contact/<%= contact._id %>"
+                      class="btn btn-outline-info action-btn" title="View">
+                      👁
+                    </a>
+
+                    <a href="/update-contact/<%= contact._id %>"
+                      class="btn btn-outline-secondary action-btn" title="Edit">
+                      ✏️
+                    </a>
+
+                    <a href="/delete-contact/<%= contact._id %>"
+                      class="btn btn-outline-danger action-btn" title="Delete">
+                      ❌
+                    </a>
+
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+
+            <% let disableClass = hasPrevPage ? "" : "disabled" %>
+            <li class="page-item <%= disableClass %>">
+              <a class="page-link" href="/?page=<%= prevPage %>">Previous</a>
+            </li>
+
+            <% for (let i=1; i<=totalPages; i++) { %>
+              <% let activeClass = currentPage == i ? "active" : "" %>
+              <li class="page-item <%= activeClass %>">
+                <a class="page-link" href="/?page=<%= i %>"><%= i %></a>
+              </li>
+            <% } %>
+
+            <% let disableNextClass = hasNextPage ? "" : "disabled" %>
+            <li class="page-item <%= disableNextClass %>">
+              <a class="page-link" href="/?page=<%= nextPage %>">Next</a>
+            </li>
+
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<%- include('partials/footer.ejs') %>
